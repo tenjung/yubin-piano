@@ -188,7 +188,9 @@
         }
 
         .animal {
-            font-size: 7rem;
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
             display: inline-block;
             animation: idleDance 4s infinite ease-in-out;
             filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.1));
@@ -387,6 +389,113 @@
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
             z-index: 60;
         }
+
+        /* 왼쪽 곡 리스트 */
+        #song-list {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            z-index: 65;
+            max-width: 250px;
+            backdrop-filter: blur(10px);
+        }
+
+        #song-list h3 {
+            margin: 0 0 15px 0;
+            color: #FF6B6B;
+            font-size: 1.8rem;
+            text-align: center;
+            border-bottom: 3px solid #FFD93D;
+            padding-bottom: 10px;
+        }
+
+        .song-item {
+            padding: 10px 15px;
+            margin: 8px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .song-item:hover {
+            transform: translateX(10px) scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.5);
+        }
+
+        .song-item.playing {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .song-number {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* 팝업 캐릭터 */
+        .popup-character {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            object-fit: contain;
+            z-index: 100;
+            pointer-events: none;
+            transition: all 0.8s ease-out;
+            transform: translate(-50%, -50%) scale(0.3);
+            opacity: 0;
+        }
+
+        /* 팝업 애니메이션 트리거 */
+        body .popup-character {
+            animation: gentlePopup 1s ease-out forwards;
+        }
+
+        @keyframes gentlePopup {
+            0% {
+                transform: translate(-50%, -50%) scale(0.3);
+                opacity: 0;
+            }
+
+            40% {
+                opacity: 1;
+            }
+
+            60% {
+                transform: translate(-50%, -50%) scale(1.1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
     </style>
 </head>
 
@@ -404,6 +513,51 @@
         <div id="screen-pulse"></div>
         <div id="melody-indicator">🎵 재생 중: <span id="melody-name"></span></div>
 
+        <!-- 왼쪽 곡 리스트 -->
+        <div id="song-list">
+            <h3>🎵 동요 목록</h3>
+            <div class="song-item" data-key="1">
+                <span class="song-number">1</span>
+                <span>아기상어</span>
+            </div>
+            <div class="song-item" data-key="2">
+                <span class="song-number">2</span>
+                <span>상어가족</span>
+            </div>
+            <div class="song-item" data-key="3">
+                <span class="song-number">3</span>
+                <span>곰 세 마리</span>
+            </div>
+            <div class="song-item" data-key="4">
+                <span class="song-number">4</span>
+                <span>나비야</span>
+            </div>
+            <div class="song-item" data-key="5">
+                <span class="song-number">5</span>
+                <span>올챙이와 개구리</span>
+            </div>
+            <div class="song-item" data-key="6">
+                <span class="song-number">6</span>
+                <span>퐁당퐁당</span>
+            </div>
+            <div class="song-item" data-key="7">
+                <span class="song-number">7</span>
+                <span>반짝반짝 작은별</span>
+            </div>
+            <div class="song-item" data-key="8">
+                <span class="song-number">8</span>
+                <span>코끼리</span>
+            </div>
+            <div class="song-item" data-key="9">
+                <span class="song-number">9</span>
+                <span>산토끼 토끼야</span>
+            </div>
+            <div class="song-item" data-key="0">
+                <span class="song-number">0</span>
+                <span>동물원에 가면</span>
+            </div>
+        </div>
+
         <div id="start-screen">
             <h1>🐘 TinyTunes 🦒</h1>
             <button id="start-button">시작하기!</button>
@@ -413,19 +567,19 @@
         <div id="play-area">
             <div class="animals-container">
                 <div class="animal-wrapper" onclick="petAnimal(0)">
-                    <div class="animal" id="cat">🐱</div>
+                    <img src="assets/char1.jpg" class="animal" id="cat" alt="고양이">
                 </div>
                 <div class="animal-wrapper" onclick="petAnimal(1)">
-                    <div class="animal" id="dog">🐶</div>
+                    <img src="assets/char2.jpg" class="animal" id="dog" alt="강아지">
                 </div>
                 <div class="animal-wrapper" onclick="petAnimal(2)">
-                    <div class="animal" id="rabbit">🐰</div>
+                    <img src="assets/char3.jpg" class="animal" id="rabbit" alt="토끼">
                 </div>
                 <div class="animal-wrapper" onclick="petAnimal(3)">
-                    <div class="animal" id="bear">🐻</div>
+                    <img src="assets/char4.jpg" class="animal" id="bear" alt="곰">
                 </div>
                 <div class="animal-wrapper" onclick="petAnimal(4)">
-                    <div class="animal" id="lion">🦁</div>
+                    <img src="assets/char5.jpg" class="animal" id="lion" alt="사자">
                 </div>
             </div>
 
@@ -452,11 +606,73 @@
         const screenPulse = document.getElementById('screen-pulse');
         const animals = document.querySelectorAll('.animal');
         const bgSlides = document.querySelectorAll('.bg-slide');
+        const songItems = document.querySelectorAll('.song-item');
 
         let audioCtx = null;
         let isStarted = false;
         let currentBgIndex = 0;
         let isExiting = false;
+
+        // 캐릭터 이미지 경로 배열
+        const characterImages = [
+            'assets/char1.jpg',
+            'assets/char2.jpg',
+            'assets/char3.jpg',
+            'assets/char4.jpg',
+            'assets/char5.jpg'
+        ];
+
+        // 랜덤 캐릭터 팝업 함수 (상단 이미지 복제)
+        function showRandomCharacter() {
+            // 상단의 5개 캐릭터 중 랜덤 선택
+            const randomIndex = Math.floor(Math.random() * animals.length);
+            const selectedAnimal = animals[randomIndex];
+
+            // 선택된 이미지 복제
+            const popup = selectedAnimal.cloneNode(true);
+            popup.className = 'popup-character';
+
+            // 원본 이미지의 위치 가져오기
+            const rect = selectedAnimal.getBoundingClientRect();
+            popup.style.left = rect.left + rect.width / 2 + 'px';
+            popup.style.top = rect.top + rect.height / 2 + 'px';
+
+            // 최종 위치는 화면 중앙
+            popup.style.setProperty('--final-x', window.innerWidth / 2 + 'px');
+            popup.style.setProperty('--final-y', window.innerHeight / 2 + 'px');
+
+            document.body.appendChild(popup);
+
+            // 애니메이션 시작
+            setTimeout(() => {
+                popup.style.left = '50%';
+                popup.style.top = '50%';
+            }, 10);
+
+            // 1초 후 제거 (부드럽게)
+            setTimeout(() => {
+                popup.remove();
+            }, 1000);
+        }
+
+        // 곡 리스트 하이라이트 업데이트
+        function updateSongListHighlight(key) {
+            songItems.forEach(item => {
+                item.classList.remove('playing');
+                if (item.dataset.key === key) {
+                    item.classList.add('playing');
+                }
+            });
+        }
+
+        // 곡 리스트 클릭 이벤트
+        songItems.forEach(item => {
+            item.addEventListener('click', () => {
+                if (!isStarted) return;
+                const key = item.dataset.key;
+                playMelody(key);
+            });
+        });
 
         function enterFullscreen() {
             if (document.documentElement.requestFullscreen) {
@@ -467,9 +683,16 @@
                 document.documentElement.webkitRequestFullscreen();
             }
 
-            // Try to lock the Esc key
+            // 모든 시스템 키 잠금 (스크린샷, Windows 키 등)
             if (navigator.keyboard && navigator.keyboard.lock) {
-                navigator.keyboard.lock(["Escape", "F11", "MetaLeft", "MetaRight", "AltLeft", "AltRight"]).catch(err => {
+                navigator.keyboard.lock([
+                    "Escape", "F11",
+                    "MetaLeft", "MetaRight",  // Windows 키
+                    "AltLeft", "AltRight",     // Alt 키 (Alt+Tab 방지)
+                    "PrintScreen",             // 스크린샷 키
+                    "ContextMenu",             // 컨텍스트 메뉴 키
+                    "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F12"  // F 키들
+                ]).catch(err => {
                     console.log("Keyboard lock failed:", err);
                 });
             }
@@ -566,16 +789,56 @@
         };
 
         const rhymes = {
-            '1': { name: "작은 별", notes: ["C4", "C4", "G4", "G4", "A4", "A4", "G4", "-", "F4", "F4", "E4", "E4", "D4", "D4", "C4"], duration: 0.5 },
-            '2': { name: "런던 다리", notes: ["G4", "A4", "G4", "F4", "E4", "F4", "G4", "-", "D4", "E4", "F4", "-", "E4", "F4", "G4"], duration: 0.4 },
-            '3': { name: "할아버지 농장", notes: ["G4", "G4", "G4", "D4", "E4", "E4", "D4", "-", "B4", "B4", "A4", "A4", "G4"], duration: 0.4 },
-            '4': { name: "학교 종", notes: ["G4", "G4", "A4", "A4", "G4", "G4", "E4", "-", "G4", "G4", "E4", "E4", "D4"], duration: 0.5 },
-            '5': { name: "비행기", notes: ["E4", "D4", "C4", "D4", "E4", "E4", "E4", "-", "D4", "D4", "D4", "-", "E4", "G4", "G4"], duration: 0.4 },
-            '6': { name: "징글벨", notes: ["E4", "E4", "E4", "-", "E4", "E4", "E4", "-", "E4", "G4", "C4", "D4", "E4"], duration: 0.4 },
-            '7': { name: "ABC 노래", notes: ["C4", "C4", "G4", "G4", "A4", "A4", "G4", "-", "F4", "F4", "E4", "E4", "D4", "D4", "C4"], duration: 0.4 },
-            '8': { name: "머리 어깨 무릎 발", notes: ["G4", "G4", "E4", "F4", "G4", "-", "E4", "C4", "C4", "E4", "D4", "C4"], duration: 0.5 },
-            '9': { name: "산토끼", notes: ["G4", "E4", "E4", "G4", "E4", "C4", "-", "D4", "E4", "D4", "C4", "D4", "E4", "G4"], duration: 0.4 },
-            '0': { name: "당신은 사랑받기 위해", notes: ["C4", "E4", "G4", "A4", "G4", "-", "F4", "E4", "D4", "C4"], duration: 0.6 }
+            '1': {
+                name: "아기상어",
+                notes: ["C4", "E4", "G4", "G4", "G4", "E4", "G4", "-", "C4", "E4", "G4", "G4", "G4", "E4", "C4"],
+                duration: 0.35
+            },
+            '2': {
+                name: "상어가족",
+                notes: ["E4", "E4", "G4", "G4", "A4", "A4", "G4", "-", "E4", "E4", "D4", "D4", "C4", "C4", "D4"],
+                duration: 0.4
+            },
+            '3': {
+                name: "곰 세 마리",
+                notes: ["C4", "C4", "C4", "E4", "G4", "G4", "E4", "-", "G4", "G4", "E4", "E4", "C4", "-", "-"],
+                duration: 0.45
+            },
+            '4': {
+                name: "나비야",
+                notes: ["G4", "E4", "E4", "G4", "E4", "C4", "-", "D4", "E4", "D4", "C4", "D4", "E4", "-", "-"],
+                duration: 0.5
+            },
+            '5': {
+                name: "올챙이와 개구리",
+                notes: ["C4", "D4", "E4", "C4", "E4", "G4", "G4", "-", "G4", "A4", "G4", "E4", "D4", "C4", "-"],
+                duration: 0.4
+            },
+            '6': {
+                name: "퐁당퐁당",
+                notes: ["E4", "G4", "G4", "A4", "G4", "E4", "D4", "-", "C4", "D4", "E4", "G4", "E4", "D4", "C4"],
+                duration: 0.45
+            },
+            '7': {
+                name: "반짝반짝 작은별",
+                notes: ["C4", "C4", "G4", "G4", "A4", "A4", "G4", "-", "F4", "F4", "E4", "E4", "D4", "D4", "C4"],
+                duration: 0.5
+            },
+            '8': {
+                name: "코끼리",
+                notes: ["C4", "E4", "G4", "G4", "E4", "G4", "C5", "-", "G4", "E4", "G4", "E4", "C4", "-", "-"],
+                duration: 0.4
+            },
+            '9': {
+                name: "산토끼 토끼야",
+                notes: ["G4", "E4", "E4", "G4", "E4", "C4", "-", "D4", "E4", "D4", "C4", "D4", "E4", "G4", "-"],
+                duration: 0.4
+            },
+            '0': {
+                name: "동물원에 가면",
+                notes: ["C4", "E4", "G4", "C5", "C5", "G4", "E4", "-", "D4", "F4", "A4", "A4", "G4", "E4", "C4"],
+                duration: 0.45
+            }
         };
 
         let currentMelodyTimeout = null;
@@ -590,6 +853,8 @@
             playingRhymeId = null;
             melodyIndicator.style.display = 'none';
             animals.forEach(a => a.classList.remove('singing'));
+            // 곡 리스트 하이라이트 제거
+            songItems.forEach(item => item.classList.remove('playing'));
         }
 
         function playMelody(id) {
@@ -602,6 +867,8 @@
             melodyName.textContent = rhyme.name;
             melodyIndicator.style.display = 'block';
             animals.forEach(a => a.classList.add('singing'));
+            // 곡 리스트 하이라이트
+            updateSongListHighlight(id);
 
             function playNext() {
                 if (playingRhymeId !== id) return;
@@ -622,16 +889,220 @@
 
         function playNote(freq, type = 'sine', duration = 0.5, volume = 0.5) {
             if (!audioCtx) return;
+
+            // 메인 오실레이터 (기본 음)
+            const osc1 = audioCtx.createOscillator();
+            const gain1 = audioCtx.createGain();
+
+            // 배음 오실레이터 (풍부한 음색)
+            const osc2 = audioCtx.createOscillator();
+            const gain2 = audioCtx.createGain();
+
+            // 서브 오실레이터 (따뜻함 추가)
+            const osc3 = audioCtx.createOscillator();
+            const gain3 = audioCtx.createGain();
+
+            // 리버브를 위한 딜레이
+            const delay = audioCtx.createDelay();
+            const delayGain = audioCtx.createGain();
+
+            // 메인 음 설정
+            osc1.type = type;
+            osc1.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            // 배음 (옥타브 위)
+            osc2.type = 'sine';
+            osc2.frequency.setValueAtTime(freq * 2, audioCtx.currentTime);
+
+            // 서브 음 (한 옥타브 아래)
+            osc3.type = 'sine';
+            osc3.frequency.setValueAtTime(freq * 0.5, audioCtx.currentTime);
+
+            // ADSR 엔벨로프 (Attack, Decay, Sustain, Release)
+            const now = audioCtx.currentTime;
+            const attack = 0.02;
+            const decay = 0.1;
+            const sustain = volume * 0.7;
+            const release = duration * 0.3;
+
+            // 메인 음량
+            gain1.gain.setValueAtTime(0, now);
+            gain1.gain.linearRampToValueAtTime(volume, now + attack);
+            gain1.gain.linearRampToValueAtTime(sustain, now + attack + decay);
+            gain1.gain.setValueAtTime(sustain, now + duration - release);
+            gain1.gain.exponentialRampToValueAtTime(0.01, now + duration);
+
+            // 배음 음량 (더 작게)
+            gain2.gain.setValueAtTime(0, now);
+            gain2.gain.linearRampToValueAtTime(volume * 0.3, now + attack);
+            gain2.gain.exponentialRampToValueAtTime(0.01, now + duration * 0.7);
+
+            // 서브 음량 (따뜻함)
+            gain3.gain.setValueAtTime(0, now);
+            gain3.gain.linearRampToValueAtTime(volume * 0.2, now + attack * 2);
+            gain3.gain.exponentialRampToValueAtTime(0.01, now + duration * 0.5);
+
+            // 딜레이 설정 (에코 효과)
+            delay.delayTime.setValueAtTime(0.1, now);
+            delayGain.gain.setValueAtTime(0.3, now);
+
+            // 연결
+            osc1.connect(gain1);
+            osc2.connect(gain2);
+            osc3.connect(gain3);
+
+            gain1.connect(audioCtx.destination);
+            gain2.connect(audioCtx.destination);
+            gain3.connect(audioCtx.destination);
+
+            // 리버브 연결
+            gain1.connect(delay);
+            delay.connect(delayGain);
+            delayGain.connect(delay);
+            delayGain.connect(audioCtx.destination);
+
+            // 재생
+            osc1.start(now);
+            osc2.start(now);
+            osc3.start(now);
+
+            osc1.stop(now + duration);
+            osc2.stop(now + duration);
+            osc3.stop(now + duration);
+        }
+
+        // 1층: 피아노 사운드 (부드럽고 따뜻한)
+        function playPiano(freq) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            const duration = 1.2;
+
+            // 메인 음
+            const osc1 = audioCtx.createOscillator();
+            const gain1 = audioCtx.createGain();
+            osc1.type = 'triangle';
+            osc1.frequency.setValueAtTime(freq, now);
+
+            // 배음
+            const osc2 = audioCtx.createOscillator();
+            const gain2 = audioCtx.createGain();
+            osc2.type = 'sine';
+            osc2.frequency.setValueAtTime(freq * 2, now);
+
+            // 피아노 특유의 ADSR
+            gain1.gain.setValueAtTime(0, now);
+            gain1.gain.linearRampToValueAtTime(0.4, now + 0.01);
+            gain1.gain.exponentialRampToValueAtTime(0.01, now + duration);
+
+            gain2.gain.setValueAtTime(0, now);
+            gain2.gain.linearRampToValueAtTime(0.15, now + 0.01);
+            gain2.gain.exponentialRampToValueAtTime(0.01, now + duration * 0.6);
+
+            osc1.connect(gain1).connect(audioCtx.destination);
+            osc2.connect(gain2).connect(audioCtx.destination);
+
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + duration);
+            osc2.stop(now + duration);
+        }
+
+        // 2층: 실로폰/벨 사운드 (맑고 반짝이는)
+        function playXylophone(freq) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            const duration = 0.8;
+
+            // 여러 배음으로 벨 소리 만들기
+            const harmonics = [1, 2, 3, 4.2, 5.4];
+            const gains = [0.5, 0.3, 0.2, 0.15, 0.1];
+
+            harmonics.forEach((harmonic, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq * harmonic, now);
+
+                gain.gain.setValueAtTime(0, now);
+                gain.gain.linearRampToValueAtTime(gains[i], now + 0.005);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + duration);
+
+                osc.connect(gain).connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + duration);
+            });
+        }
+
+        // 3층: 귀여운 효과음 (통통 튀는 소리)
+        function playCuteSound(freq) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            const duration = 0.3;
+
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
-            osc.type = type;
-            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-            gain.gain.setValueAtTime(volume, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + duration);
+
+            osc.type = 'square';
+
+            // 주파수가 튀어오르는 효과
+            osc.frequency.setValueAtTime(freq * 0.5, now);
+            osc.frequency.exponentialRampToValueAtTime(freq, now + 0.05);
+            osc.frequency.exponentialRampToValueAtTime(freq * 1.5, now + 0.1);
+            osc.frequency.exponentialRampToValueAtTime(freq, now + 0.15);
+
+            // 통통 튀는 음량
+            gain.gain.setValueAtTime(0, now);
+            gain.gain.linearRampToValueAtTime(0.3, now + 0.01);
+            gain.gain.linearRampToValueAtTime(0.2, now + 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + duration);
+
+            osc.connect(gain).connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + duration);
+        }
+
+        // 4층: 웅장한 사운드 (Enter 키)
+        function playEpicSound() {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            const duration = 1.5;
+
+            // 낮은 베이스
+            const bass = audioCtx.createOscillator();
+            const bassGain = audioCtx.createGain();
+            bass.type = 'sawtooth';
+            bass.frequency.setValueAtTime(65.41, now);
+            bassGain.gain.setValueAtTime(0.4, now);
+            bassGain.gain.exponentialRampToValueAtTime(0.01, now + duration);
+
+            // 중간 화음
+            const mid = audioCtx.createOscillator();
+            const midGain = audioCtx.createGain();
+            mid.type = 'triangle';
+            mid.frequency.setValueAtTime(130.81, now);
+            midGain.gain.setValueAtTime(0.3, now);
+            midGain.gain.exponentialRampToValueAtTime(0.01, now + duration * 0.8);
+
+            // 높은 음 (반짝임)
+            const high = audioCtx.createOscillator();
+            const highGain = audioCtx.createGain();
+            high.type = 'sine';
+            high.frequency.setValueAtTime(1046.50, now);
+            highGain.gain.setValueAtTime(0, now);
+            highGain.gain.linearRampToValueAtTime(0.2, now + 0.1);
+            highGain.gain.exponentialRampToValueAtTime(0.01, now + duration * 0.5);
+
+            bass.connect(bassGain).connect(audioCtx.destination);
+            mid.connect(midGain).connect(audioCtx.destination);
+            high.connect(highGain).connect(audioCtx.destination);
+
+            bass.start(now);
+            mid.start(now);
+            high.start(now);
+            bass.stop(now + duration);
+            mid.stop(now + duration);
+            high.stop(now + duration);
         }
 
         function playDrum(type) {
@@ -686,7 +1157,7 @@
             if (!isStarted) return;
             if (e.repeat) return;
 
-            // Exit Logic
+            // Exit Logic (오직 이것만 허용)
             if (e.ctrlKey && e.altKey && e.code === 'End') {
                 isExiting = true;
                 stopMelody();
@@ -699,6 +1170,22 @@
                 else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
                 window.location.reload();
                 return;
+            }
+
+            // 모든 시스템 단축키 조합 차단
+            if (e.metaKey ||  // Windows 키 조합 (Win+S, Win+Shift+S 등)
+                (e.altKey && e.code === 'TAB') ||  // Alt+Tab
+                (e.altKey && e.code === 'F4') ||   // Alt+F4
+                (e.ctrlKey && e.shiftKey && e.code === 'ESCAPE') ||  // Ctrl+Shift+Esc (작업 관리자)
+                (e.ctrlKey && e.altKey && e.code === 'DELETE') ||    // Ctrl+Alt+Del
+                e.code === 'PRINTSCREEN' ||  // PrtScn
+                (e.shiftKey && e.code === 'PRINTSCREEN') ||  // Shift+PrtScn
+                (e.ctrlKey && e.code === 'PRINTSCREEN')  // Ctrl+PrtScn
+            ) {
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+                return false;
             }
 
             e.preventDefault();
@@ -718,7 +1205,35 @@
                 return;
             }
 
-            if (code === 'SPACE') {
+            // 1층: QWERTYUIOP[] - 피아노 (부드럽고 따뜻한 음색)
+            if ("QWERTYUIOP".includes(key) || code === 'BRACKETLEFT' || code === 'BRACKETRIGHT') {
+                const pianoNotes = {
+                    'Q': 261.63, 'W': 293.66, 'E': 329.63, 'R': 349.23, 'T': 392.00,
+                    'Y': 440.00, 'U': 493.88, 'I': 523.25, 'O': 587.33, 'P': 659.25
+                };
+                const freq = pianoNotes[key] || 523.25;
+                playPiano(freq);
+            }
+            // 2층: ASDFGHJKL - 실로폰/벨 (맑고 반짝이는 음색)
+            else if ("ASDFGHJKL".includes(key) || code === 'SEMICOLON' || code === 'QUOTE') {
+                const xylophoneNotes = {
+                    'A': 523.25, 'S': 587.33, 'D': 659.25, 'F': 698.46, 'G': 783.99,
+                    'H': 880.00, 'J': 987.77, 'K': 1046.50, 'L': 1174.66
+                };
+                const freq = xylophoneNotes[key] || 880.00;
+                playXylophone(freq);
+            }
+            // 3층: ZXCVBNM,. - 귀여운 효과음 (통통 튀는 소리)
+            else if ("ZXCVBNM".includes(key) || code === 'COMMA' || code === 'PERIOD' || code === 'SLASH') {
+                const cuteNotes = {
+                    'Z': 1046.50, 'X': 1174.66, 'C': 1318.51, 'V': 1396.91,
+                    'B': 1567.98, 'N': 1760.00, 'M': 1975.53
+                };
+                const freq = cuteNotes[key] || 1318.51;
+                playCuteSound(freq);
+            }
+            // 4층: Space, Enter - 드럼/웅장한 사운드
+            else if (code === 'SPACE') {
                 playDrum('crash');
                 screenPulse.style.animation = 'none';
                 void screenPulse.offsetWidth;
@@ -730,8 +1245,7 @@
                 for (let i = 0; i < 3; i++) createParticle();
             } else if (code === 'ENTER') {
                 stopMelody();
-                playNote(880, 'triangle', 1.0, 0.4);
-                playNote(1320, 'triangle', 1.2, 0.2);
+                playEpicSound();
                 createParticle();
             } else if (code === 'ESCAPE') {
                 stopMelody();
@@ -740,15 +1254,7 @@
                 const fNum = parseInt(code.substring(1));
                 playNote(800 + fNum * 80, 'sine', 0.4, 0.3);
             } else if (['CONTROLLEFT', 'CONTROLRIGHT', 'ALTLEFT', 'ALTRIGHT', 'SHIFTLEFT', 'SHIFTRIGHT'].includes(code)) {
-                playNote(200, 'sawtooth', 0.3, 0.2);
-            } else if ("QWERTY".includes(key)) {
-                playNote(523, 'sawtooth', 0.6, 0.1);
-            } else if ("ASDFG".includes(key)) {
-                const notes = { 'A': NOTES['C4'], 'S': NOTES['D4'], 'D': NOTES['E4'], 'F': NOTES['F4'], 'G': NOTES['G4'] };
-                playNote(notes[key], 'sine', 0.6, 0.3);
-            } else if ("ZXCV".includes(key)) {
-                const drums = { 'Z': 'kick', 'X': 'snare', 'C': 'hihat', 'V': 'hihat' };
-                playDrum(drums[key]);
+                playDrum('kick');
             } else {
                 playNote(100 + Math.random() * 600, 'triangle', 0.6, 0.3);
             }
@@ -759,10 +1265,40 @@
                 setTimeout(() => randomAnimal.classList.remove('bounce'), 400);
             }
 
+            // 랜덤 캐릭터 팝업 효과
+            showRandomCharacter();
+
             createParticle();
         });
 
         window.addEventListener('contextmenu', e => e.preventDefault());
+
+        // keyup 이벤트도 차단 (시스템 키 조합 완전 차단)
+        window.addEventListener('keyup', (e) => {
+            if (!isStarted) return;
+
+            // 모든 시스템 단축키 조합 차단
+            if (e.metaKey ||
+                e.code === 'PRINTSCREEN' ||
+                (e.altKey && e.code === 'TAB') ||
+                (e.altKey && e.code === 'F4') ||
+                (e.ctrlKey && e.shiftKey && e.code === 'ESCAPE') ||
+                (e.ctrlKey && e.altKey && e.code === 'DELETE')) {
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+                return false;
+            }
+        });
+
+        // 페이지 이탈 방지 (실수로 닫기 방지)
+        window.addEventListener('beforeunload', (e) => {
+            if (isStarted && !isExiting) {
+                e.preventDefault();
+                e.returnValue = '';
+                return '';
+            }
+        });
 
         function createParticle() {
             const p = document.createElement('div');
