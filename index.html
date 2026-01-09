@@ -138,7 +138,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            padding: 1rem;
+            padding: 1rem 1rem 1rem 280px; /* 왼쪽 목록 공간 확보 */
         }
 
         #screen-pulse {
@@ -190,10 +190,12 @@
         .animal {
             width: 120px;
             height: 120px;
-            object-fit: contain;
+            object-fit: cover;
+            border-radius: 50%;
             display: inline-block;
             animation: idleDance 4s infinite ease-in-out;
-            filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.1));
+            border: 5px solid white;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
         }
 
         @keyframes idleDance {
@@ -266,38 +268,38 @@
         .keyboard-visual {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 4px;
             width: 98%;
-            max-width: 1300px;
-            margin-bottom: 2rem;
+            max-width: 1000px;
+            margin-bottom: 1rem;
             background: rgba(255, 255, 255, 0.4);
-            padding: 15px;
-            border-radius: 25px;
+            padding: 10px;
+            border-radius: 20px;
             backdrop-filter: blur(8px);
-            border: 4px solid rgba(255, 255, 255, 0.5);
+            border: 3px solid rgba(255, 255, 255, 0.5);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
         }
 
         .key-row {
             display: flex;
-            gap: 6px;
+            gap: 4px;
             justify-content: center;
             width: 100%;
         }
 
         .key-box {
             background: white;
-            border-radius: 10px;
-            height: 55px;
-            min-width: 45px;
+            border-radius: 8px;
+            height: 42px;
+            min-width: 35px;
             flex: 1;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1rem;
+            font-size: 0.9rem;
             font-weight: bold;
             color: #444;
-            box-shadow: 0 4px 0 #ccc;
+            box-shadow: 0 3px 0 #ccc;
             transition: all 0.05s;
             text-transform: uppercase;
         }
@@ -496,6 +498,49 @@
                 opacity: 1;
             }
         }
+
+        /* 유튜브 플레이어 영역 */
+        #video-container {
+            width: 960px;
+            height: 540px;
+            background: #000;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+            border: 12px solid #333; /* TV 프레임 느낌 */
+            position: relative;
+            z-index: 50;
+            display: none;
+            margin-bottom: 10px;
+        }
+
+        #video-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* 도형 파티클 스타일 */
+        .shape-particle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 51;
+            animation: shapePop 1.2s forwards cubic-bezier(0.1, 0.8, 0.2, 1);
+        }
+
+        @keyframes shapePop {
+            0% {
+                transform: translate(-50%, -50%) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1) rotate(var(--tr));
+                opacity: 0;
+            }
+        }
     </style>
 </head>
 
@@ -583,8 +628,12 @@
                 </div>
             </div>
 
+            <div id="video-container">
+                <iframe id="player" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+
             <div id="status-text"
-                style="font-size: 2.5rem; color: #444; text-shadow: 0 0 10px rgba(255,255,255,0.8); font-weight: bold;">
+                style="font-size: 2.5rem; color: #444; text-shadow: 0 0 10px rgba(255,255,255,0.8); font-weight: bold; margin-top: 1rem;">
                 🎹 자판을 천천히 하나씩 눌러보세요
             </div>
 
@@ -604,6 +653,7 @@
         const melodyIndicator = document.getElementById('melody-indicator');
         const melodyName = document.getElementById('melody-name');
         const screenPulse = document.getElementById('screen-pulse');
+        const videoContainer = document.getElementById('video-container');
         const animals = document.querySelectorAll('.animal');
         const bgSlides = document.querySelectorAll('.bg-slide');
         const songItems = document.querySelectorAll('.song-item');
@@ -612,6 +662,7 @@
         let isStarted = false;
         let currentBgIndex = 0;
         let isExiting = false;
+        let ytPlayer = document.getElementById('player');
 
         // 캐릭터 이미지 경로 배열
         const characterImages = [
@@ -624,35 +675,55 @@
 
         // 랜덤 캐릭터 팝업 함수 (상단 이미지 복제)
         function showRandomCharacter() {
-            // 상단의 5개 캐릭터 중 랜덤 선택
             const randomIndex = Math.floor(Math.random() * animals.length);
             const selectedAnimal = animals[randomIndex];
 
-            // 선택된 이미지 복제
             const popup = selectedAnimal.cloneNode(true);
             popup.className = 'popup-character';
 
-            // 원본 이미지의 위치 가져오기
             const rect = selectedAnimal.getBoundingClientRect();
             popup.style.left = rect.left + rect.width / 2 + 'px';
             popup.style.top = rect.top + rect.height / 2 + 'px';
 
-            // 최종 위치는 화면 중앙
-            popup.style.setProperty('--final-x', window.innerWidth / 2 + 'px');
-            popup.style.setProperty('--final-y', window.innerHeight / 2 + 'px');
-
             document.body.appendChild(popup);
 
-            // 애니메이션 시작
+            // 캐릭터와 함께 도형 파티클 생성
+            for (let i = 0; i < 15; i++) {
+                createShapeParticle(window.innerWidth / 2, window.innerHeight / 2);
+            }
+
             setTimeout(() => {
                 popup.style.left = '50%';
                 popup.style.top = '50%';
             }, 10);
 
-            // 1초 후 제거 (부드럽게)
             setTimeout(() => {
                 popup.remove();
             }, 1000);
+        }
+
+        // 세련된 도형 파티클 생성 함수
+        function createShapeParticle(x, y) {
+            const shape = document.createElement('div');
+            shape.className = 'shape-particle';
+            
+            const shapes = ['★', '▲', '■', '●', '✦', '♥'];
+            const colors = ['#FF6B6B', '#FFD93D', '#6BCB77', '#4D96FF', '#F473B9', '#B5FFFC'];
+            
+            shape.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+            shape.style.color = colors[Math.floor(Math.random() * colors.length)];
+            shape.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            shape.style.left = x + 'px';
+            shape.style.top = y + 'px';
+            
+            const angle = Math.random() * Math.PI * 2;
+            const dist = Math.random() * 300 + 100;
+            shape.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+            shape.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+            shape.style.setProperty('--tr', (Math.random() * 360) + 'deg');
+            
+            document.body.appendChild(shape);
+            setTimeout(() => shape.remove(), 1200);
         }
 
         // 곡 리스트 하이라이트 업데이트
@@ -792,52 +863,62 @@
             '1': {
                 name: "아기상어",
                 notes: ["C4", "E4", "G4", "G4", "G4", "E4", "G4", "-", "C4", "E4", "G4", "G4", "G4", "E4", "C4"],
-                duration: 0.35
+                duration: 0.35,
+                youtubeId: "761ae_KDg_Q"
             },
             '2': {
                 name: "상어가족",
                 notes: ["E4", "E4", "G4", "G4", "A4", "A4", "G4", "-", "E4", "E4", "D4", "D4", "C4", "C4", "D4"],
-                duration: 0.4
+                duration: 0.4,
+                youtubeId: "128deY5gGV8"
             },
             '3': {
                 name: "곰 세 마리",
                 notes: ["C4", "C4", "C4", "E4", "G4", "G4", "E4", "-", "G4", "G4", "E4", "E4", "C4", "-", "-"],
-                duration: 0.45
+                duration: 0.45,
+                youtubeId: "BzGY5oaoDzs"
             },
             '4': {
                 name: "나비야",
                 notes: ["G4", "E4", "E4", "G4", "E4", "C4", "-", "D4", "E4", "D4", "C4", "D4", "E4", "-", "-"],
-                duration: 0.5
+                duration: 0.5,
+                youtubeId: "6-9XtgqiOew"
             },
             '5': {
                 name: "올챙이와 개구리",
                 notes: ["C4", "D4", "E4", "C4", "E4", "G4", "G4", "-", "G4", "A4", "G4", "E4", "D4", "C4", "-"],
-                duration: 0.4
+                duration: 0.4,
+                youtubeId: "mI4HhD0NLw4"
             },
             '6': {
                 name: "퐁당퐁당",
                 notes: ["E4", "G4", "G4", "A4", "G4", "E4", "D4", "-", "C4", "D4", "E4", "G4", "E4", "D4", "C4"],
-                duration: 0.45
+                duration: 0.45,
+                youtubeId: "bgw70Gwpv1I"
             },
             '7': {
                 name: "반짝반짝 작은별",
                 notes: ["C4", "C4", "G4", "G4", "A4", "A4", "G4", "-", "F4", "F4", "E4", "E4", "D4", "D4", "C4"],
-                duration: 0.5
+                duration: 0.5,
+                youtubeId: "F1tKFlyj3pQ"
             },
             '8': {
                 name: "코끼리",
                 notes: ["C4", "E4", "G4", "G4", "E4", "G4", "C5", "-", "G4", "E4", "G4", "E4", "C4", "-", "-"],
-                duration: 0.4
+                duration: 0.4,
+                youtubeId: "OvipP6FCWOw"
             },
             '9': {
                 name: "산토끼 토끼야",
                 notes: ["G4", "E4", "E4", "G4", "E4", "C4", "-", "D4", "E4", "D4", "C4", "D4", "E4", "G4", "-"],
-                duration: 0.4
+                duration: 0.4,
+                youtubeId: "rkg-P1lCW98"
             },
             '0': {
                 name: "동물원에 가면",
                 notes: ["C4", "E4", "G4", "C5", "C5", "G4", "E4", "-", "D4", "F4", "A4", "A4", "G4", "E4", "C4"],
-                duration: 0.45
+                duration: 0.45,
+                youtubeId: "_ELRHM_Fc14"
             }
         };
 
@@ -850,6 +931,10 @@
                 clearTimeout(currentMelodyTimeout);
                 currentMelodyTimeout = null;
             }
+            if (ytPlayer) {
+                ytPlayer.src = "";
+            }
+            videoContainer.style.display = 'none';
             playingRhymeId = null;
             melodyIndicator.style.display = 'none';
             animals.forEach(a => a.classList.remove('singing'));
@@ -870,12 +955,21 @@
             // 곡 리스트 하이라이트
             updateSongListHighlight(id);
 
+            // 유튜브 플레이어 보이기 및 로드
+            if (ytPlayer) {
+                videoContainer.style.display = 'block';
+                // iframe src를 직접 변경하여 재생 (임베딩에 더 최적화된 방식)
+                ytPlayer.src = `https://www.youtube.com/embed/${rhyme.youtubeId}?autoplay=1&controls=1&rel=0&modestbranding=1`;
+            }
+
             function playNext() {
                 if (playingRhymeId !== id) return;
                 const note = rhyme.notes[melodyNoteIndex];
 
                 if (note !== "-") {
-                    playNote(NOTES[note] || 440, 'triangle', rhyme.duration * 0.8, 0.4);
+                    // 전자음(아코디언 소리)을 완전히 제거하기 위해 playNote 호출을 주석 처리하거나 볼륨을 0으로 설정
+                    // playNote(NOTES[note] || 440, 'triangle', rhyme.duration * 0.8, 0.1); 
+                    
                     const a = animals[melodyNoteIndex % animals.length];
                     a.classList.add('bounce');
                     setTimeout(() => a.classList.remove('bounce'), 300);
