@@ -138,7 +138,8 @@
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            padding: 1rem 1rem 1rem 280px; /* 왼쪽 목록 공간 확보 */
+            padding: 1rem 1rem 1rem 280px;
+            /* 왼쪽 목록 공간 확보 */
         }
 
         #screen-pulse {
@@ -460,21 +461,39 @@
             font-size: 0.9rem;
         }
 
-        /* 팝업 캐릭터 */
-        .popup-character {
+        /* 팝업 도형 이미지 */
+        .popup-shape {
             position: fixed;
             width: 300px;
             height: 300px;
-            object-fit: contain;
             z-index: 100;
             pointer-events: none;
             transition: all 0.8s ease-out;
             transform: translate(-50%, -50%) scale(0.3);
             opacity: 0;
+            object-fit: cover;
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3));
+        }
+
+        /* 도형별 clip-path */
+        .shape-circle {
+            clip-path: circle(50% at 50% 50%);
+        }
+
+        .shape-star {
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+
+        .shape-triangle {
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+
+        .shape-square {
+            clip-path: polygon(15% 15%, 85% 15%, 85% 85%, 15% 85%);
         }
 
         /* 팝업 애니메이션 트리거 */
-        body .popup-character {
+        body .popup-shape {
             animation: gentlePopup 1s ease-out forwards;
         }
 
@@ -507,7 +526,8 @@
             border-radius: 20px;
             overflow: hidden;
             box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
-            border: 12px solid #333; /* TV 프레임 느낌 */
+            border: 12px solid #333;
+            /* TV 프레임 느낌 */
             position: relative;
             z-index: 50;
             display: none;
@@ -533,9 +553,11 @@
                 transform: translate(-50%, -50%) scale(0) rotate(0deg);
                 opacity: 0;
             }
+
             20% {
                 opacity: 1;
             }
+
             100% {
                 transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1) rotate(var(--tr));
                 opacity: 0;
@@ -629,7 +651,10 @@
             </div>
 
             <div id="video-container">
-                <iframe id="player" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                <iframe id="player" src="about:blank"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy">
+                </iframe>
             </div>
 
             <div id="status-text"
@@ -673,30 +698,44 @@
             'assets/char5.jpg'
         ];
 
-        // 랜덤 캐릭터 팝업 함수 (상단 이미지 복제)
+        // 랜덤 도형 이미지 팝업 함수 (동물 사진을 도형 모양으로)
         function showRandomCharacter() {
-            const randomIndex = Math.floor(Math.random() * animals.length);
-            const selectedAnimal = animals[randomIndex];
+            // 도형 종류 (clip-path 클래스)
+            const shapes = [
+                { className: 'shape-circle', name: '동그라미' },
+                { className: 'shape-star', name: '별' },
+                { className: 'shape-triangle', name: '세모' },
+                { className: 'shape-square', name: '네모' }
+            ];
 
+            // 랜덤 동물 및 도형 선택
+            const randomAnimalIndex = Math.floor(Math.random() * animals.length);
+            const randomShape = shapes[Math.floor(Math.random() * shapes.length)];
+            const selectedAnimal = animals[randomAnimalIndex];
+
+            // 팝업 이미지 생성 (동물 이미지 복제)
             const popup = selectedAnimal.cloneNode(true);
-            popup.className = 'popup-character';
+            popup.className = `popup-shape ${randomShape.className}`;
 
+            // 시작 위치 (상단 동물 위치)
             const rect = selectedAnimal.getBoundingClientRect();
             popup.style.left = rect.left + rect.width / 2 + 'px';
             popup.style.top = rect.top + rect.height / 2 + 'px';
 
             document.body.appendChild(popup);
 
-            // 캐릭터와 함께 도형 파티클 생성
+            // 도형과 함께 작은 파티클 생성
             for (let i = 0; i < 15; i++) {
                 createShapeParticle(window.innerWidth / 2, window.innerHeight / 2);
             }
 
+            // 중앙으로 이동 애니메이션
             setTimeout(() => {
                 popup.style.left = '50%';
                 popup.style.top = '50%';
             }, 10);
 
+            // 1초 후 제거
             setTimeout(() => {
                 popup.remove();
             }, 1000);
@@ -706,22 +745,22 @@
         function createShapeParticle(x, y) {
             const shape = document.createElement('div');
             shape.className = 'shape-particle';
-            
+
             const shapes = ['★', '▲', '■', '●', '✦', '♥'];
             const colors = ['#FF6B6B', '#FFD93D', '#6BCB77', '#4D96FF', '#F473B9', '#B5FFFC'];
-            
+
             shape.textContent = shapes[Math.floor(Math.random() * shapes.length)];
             shape.style.color = colors[Math.floor(Math.random() * colors.length)];
             shape.style.fontSize = (Math.random() * 20 + 20) + 'px';
             shape.style.left = x + 'px';
             shape.style.top = y + 'px';
-            
+
             const angle = Math.random() * Math.PI * 2;
             const dist = Math.random() * 300 + 100;
             shape.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
             shape.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
             shape.style.setProperty('--tr', (Math.random() * 360) + 'deg');
-            
+
             document.body.appendChild(shape);
             setTimeout(() => shape.remove(), 1200);
         }
@@ -959,7 +998,8 @@
             if (ytPlayer) {
                 videoContainer.style.display = 'block';
                 // iframe src를 직접 변경하여 재생 (임베딩에 더 최적화된 방식)
-                ytPlayer.src = `https://www.youtube.com/embed/${rhyme.youtubeId}?autoplay=1&controls=1&rel=0&modestbranding=1`;
+                // enablejsapi=1: YouTube API 활성화, origin 설정으로 보안 강화
+                ytPlayer.src = `https://www.youtube.com/embed/${rhyme.youtubeId}?autoplay=1&controls=1&rel=0&modestbranding=1&enablejsapi=1&origin=${window.location.origin}`;
             }
 
             function playNext() {
@@ -969,7 +1009,7 @@
                 if (note !== "-") {
                     // 전자음(아코디언 소리)을 완전히 제거하기 위해 playNote 호출을 주석 처리하거나 볼륨을 0으로 설정
                     // playNote(NOTES[note] || 440, 'triangle', rhyme.duration * 0.8, 0.1); 
-                    
+
                     const a = animals[melodyNoteIndex % animals.length];
                     a.classList.add('bounce');
                     setTimeout(() => a.classList.remove('bounce'), 300);
