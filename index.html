@@ -269,12 +269,12 @@
         .keyboard-visual {
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 6px;
             width: 98%;
-            max-width: 1000px;
+            max-width: 1200px;
             margin-bottom: 1rem;
             background: rgba(255, 255, 255, 0.4);
-            padding: 10px;
+            padding: 15px;
             border-radius: 20px;
             backdrop-filter: blur(8px);
             border: 3px solid rgba(255, 255, 255, 0.5);
@@ -283,7 +283,7 @@
 
         .key-row {
             display: flex;
-            gap: 4px;
+            gap: 6px;
             justify-content: center;
             width: 100%;
         }
@@ -291,16 +291,16 @@
         .key-box {
             background: white;
             border-radius: 8px;
-            height: 42px;
-            min-width: 35px;
+            height: 50px;
+            min-width: 45px;
             flex: 1;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.9rem;
+            font-size: 1rem;
             font-weight: bold;
             color: #444;
-            box-shadow: 0 3px 0 #ccc;
+            box-shadow: 0 4px 0 #ccc;
             transition: all 0.05s;
             text-transform: uppercase;
         }
@@ -332,7 +332,7 @@
 
         .key-box.function {
             background: #E0BBE4;
-            font-size: 0.8rem;
+            font-size: 0.85rem;
         }
 
         .key-box.rhyme-key {
@@ -518,27 +518,7 @@
             }
         }
 
-        /* 유튜브 플레이어 영역 */
-        #video-container {
-            width: 960px;
-            height: 540px;
-            background: #000;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
-            border: 12px solid #333;
-            /* TV 프레임 느낌 */
-            position: relative;
-            z-index: 50;
-            display: none;
-            margin-bottom: 10px;
-        }
 
-        #video-container iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
 
         /* 도형 파티클 스타일 */
         .shape-particle {
@@ -589,11 +569,11 @@
             </div>
             <div class="song-item" data-key="2">
                 <span class="song-number">2</span>
-                <span>상어가족</span>
+                <span>곰 세 마리</span>
             </div>
             <div class="song-item" data-key="3">
                 <span class="song-number">3</span>
-                <span>곰 세 마리</span>
+                <span>반짝반짝 작은별</span>
             </div>
             <div class="song-item" data-key="4">
                 <span class="song-number">4</span>
@@ -601,7 +581,7 @@
             </div>
             <div class="song-item" data-key="5">
                 <span class="song-number">5</span>
-                <span>올챙이와 개구리</span>
+                <span>학교종</span>
             </div>
             <div class="song-item" data-key="6">
                 <span class="song-number">6</span>
@@ -609,7 +589,7 @@
             </div>
             <div class="song-item" data-key="7">
                 <span class="song-number">7</span>
-                <span>반짝반짝 작은별</span>
+                <span>산토끼</span>
             </div>
             <div class="song-item" data-key="8">
                 <span class="song-number">8</span>
@@ -617,7 +597,7 @@
             </div>
             <div class="song-item" data-key="9">
                 <span class="song-number">9</span>
-                <span>산토끼 토끼야</span>
+                <span>올챙이와 개구리</span>
             </div>
             <div class="song-item" data-key="0">
                 <span class="song-number">0</span>
@@ -650,12 +630,7 @@
                 </div>
             </div>
 
-            <div id="video-container">
-                <iframe id="player" src="about:blank"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy">
-                </iframe>
-            </div>
+
 
             <div id="status-text"
                 style="font-size: 2.5rem; color: #444; text-shadow: 0 0 10px rgba(255,255,255,0.8); font-weight: bold; margin-top: 1rem;">
@@ -678,7 +653,6 @@
         const melodyIndicator = document.getElementById('melody-indicator');
         const melodyName = document.getElementById('melody-name');
         const screenPulse = document.getElementById('screen-pulse');
-        const videoContainer = document.getElementById('video-container');
         const animals = document.querySelectorAll('.animal');
         const bgSlides = document.querySelectorAll('.bg-slide');
         const songItems = document.querySelectorAll('.song-item');
@@ -687,7 +661,6 @@
         let isStarted = false;
         let currentBgIndex = 0;
         let isExiting = false;
-        let ytPlayer = document.getElementById('player');
 
         // 캐릭터 이미지 경로 배열
         const characterImages = [
@@ -697,6 +670,8 @@
             'assets/char4.jpg',
             'assets/char5.jpg'
         ];
+
+
 
         // 랜덤 도형 이미지 팝업 함수 (동물 사진을 도형 모양으로)
         function showRandomCharacter() {
@@ -901,63 +876,63 @@
         const rhymes = {
             '1': {
                 name: "아기상어",
-                notes: ["C4", "E4", "G4", "G4", "G4", "E4", "G4", "-", "C4", "E4", "G4", "G4", "G4", "E4", "C4"],
-                duration: 0.35,
-                youtubeId: "761ae_KDg_Q"
+                // 아기 상어 뚜루루뚜루
+                notes: ["C5", "C5", "C5", "C5", "C5", "D5", "E5", "-", "E5", "E5", "E5", "E5", "E5", "F5", "G5", "-"],
+                duration: 0.3
             },
             '2': {
-                name: "상어가족",
-                notes: ["E4", "E4", "G4", "G4", "A4", "A4", "G4", "-", "E4", "E4", "D4", "D4", "C4", "C4", "D4"],
-                duration: 0.4,
-                youtubeId: "128deY5gGV8"
+                name: "곰 세 마리",
+                // 곰 세 마리가 한 집에 있어
+                notes: ["C4", "C4", "C4", "D4", "E4", "E4", "D4", "-", "E4", "E4", "F4", "G4", "G4", "-", "-", "-"],
+                duration: 0.4
             },
             '3': {
-                name: "곰 세 마리",
-                notes: ["C4", "C4", "C4", "E4", "G4", "G4", "E4", "-", "G4", "G4", "E4", "E4", "C4", "-", "-"],
-                duration: 0.45,
-                youtubeId: "BzGY5oaoDzs"
+                name: "반짝반짝 작은별",
+                // 반짝 반짝 작은 별
+                notes: ["C4", "C4", "G4", "G4", "A4", "A4", "G4", "-", "F4", "F4", "E4", "E4", "D4", "D4", "C4", "-"],
+                duration: 0.5
             },
             '4': {
                 name: "나비야",
-                notes: ["G4", "E4", "E4", "G4", "E4", "C4", "-", "D4", "E4", "D4", "C4", "D4", "E4", "-", "-"],
-                duration: 0.5,
-                youtubeId: "6-9XtgqiOew"
+                // 나비야 나비야 이리 날아오너라
+                notes: ["G4", "E4", "E4", "-", "G4", "E4", "E4", "-", "E4", "G4", "A4", "G4", "E4", "D4", "-", "-"],
+                duration: 0.45
             },
             '5': {
-                name: "올챙이와 개구리",
-                notes: ["C4", "D4", "E4", "C4", "E4", "G4", "G4", "-", "G4", "A4", "G4", "E4", "D4", "C4", "-"],
-                duration: 0.4,
-                youtubeId: "mI4HhD0NLw4"
+                name: "학교종",
+                // 학교종이 땡땡땡
+                notes: ["G4", "G4", "A4", "A4", "G4", "G4", "E4", "-", "G4", "E4", "E4", "D4", "D4", "-", "-", "-"],
+                duration: 0.4
             },
             '6': {
                 name: "퐁당퐁당",
-                notes: ["E4", "G4", "G4", "A4", "G4", "E4", "D4", "-", "C4", "D4", "E4", "G4", "E4", "D4", "C4"],
-                duration: 0.45,
-                youtubeId: "bgw70Gwpv1I"
+                // 퐁당 퐁당 돌을 던지자
+                notes: ["E4", "G4", "G4", "-", "A4", "G4", "E4", "D4", "C4", "D4", "E4", "-", "E4", "D4", "C4", "-"],
+                duration: 0.4
             },
             '7': {
-                name: "반짝반짝 작은별",
-                notes: ["C4", "C4", "G4", "G4", "A4", "A4", "G4", "-", "F4", "F4", "E4", "E4", "D4", "D4", "C4"],
-                duration: 0.5,
-                youtubeId: "F1tKFlyj3pQ"
+                name: "산토끼",
+                // 산토끼 토끼야 어디를 가느냐
+                notes: ["G4", "E4", "E4", "G4", "E4", "C4", "-", "-", "D4", "E4", "D4", "C4", "D4", "E4", "-", "-"],
+                duration: 0.4
             },
             '8': {
                 name: "코끼리",
-                notes: ["C4", "E4", "G4", "G4", "E4", "G4", "C5", "-", "G4", "E4", "G4", "E4", "C4", "-", "-"],
-                duration: 0.4,
-                youtubeId: "OvipP6FCWOw"
+                // 코끼리 코는 왜 길까
+                notes: ["C4", "E4", "G4", "G4", "-", "E4", "G4", "C5", "-", "G4", "E4", "G4", "E4", "C4", "-", "-"],
+                duration: 0.4
             },
             '9': {
-                name: "산토끼 토끼야",
-                notes: ["G4", "E4", "E4", "G4", "E4", "C4", "-", "D4", "E4", "D4", "C4", "D4", "E4", "G4", "-"],
-                duration: 0.4,
-                youtubeId: "rkg-P1lCW98"
+                name: "올챙이와 개구리",
+                // 올챙이와 개구리는
+                notes: ["C4", "D4", "E4", "C4", "-", "E4", "G4", "G4", "-", "G4", "A4", "G4", "E4", "D4", "C4", "-"],
+                duration: 0.4
             },
             '0': {
                 name: "동물원에 가면",
-                notes: ["C4", "E4", "G4", "C5", "C5", "G4", "E4", "-", "D4", "F4", "A4", "A4", "G4", "E4", "C4"],
-                duration: 0.45,
-                youtubeId: "_ELRHM_Fc14"
+                // 동물원에 가면 사자도 있고
+                notes: ["C4", "E4", "G4", "C5", "-", "C5", "G4", "E4", "-", "D4", "F4", "A4", "A4", "-", "G4", "-"],
+                duration: 0.4
             }
         };
 
@@ -970,10 +945,7 @@
                 clearTimeout(currentMelodyTimeout);
                 currentMelodyTimeout = null;
             }
-            if (ytPlayer) {
-                ytPlayer.src = "";
-            }
-            videoContainer.style.display = 'none';
+
             playingRhymeId = null;
             melodyIndicator.style.display = 'none';
             animals.forEach(a => a.classList.remove('singing'));
@@ -994,21 +966,15 @@
             // 곡 리스트 하이라이트
             updateSongListHighlight(id);
 
-            // 유튜브 플레이어 보이기 및 로드
-            if (ytPlayer) {
-                videoContainer.style.display = 'block';
-                // iframe src를 직접 변경하여 재생 (임베딩에 더 최적화된 방식)
-                // enablejsapi=1: YouTube API 활성화, origin 설정으로 보안 강화
-                ytPlayer.src = `https://www.youtube.com/embed/${rhyme.youtubeId}?autoplay=1&controls=1&rel=0&modestbranding=1&enablejsapi=1&origin=${window.location.origin}`;
-            }
+
 
             function playNext() {
                 if (playingRhymeId !== id) return;
                 const note = rhyme.notes[melodyNoteIndex];
 
                 if (note !== "-") {
-                    // 전자음(아코디언 소리)을 완전히 제거하기 위해 playNote 호출을 주석 처리하거나 볼륨을 0으로 설정
-                    // playNote(NOTES[note] || 440, 'triangle', rhyme.duration * 0.8, 0.1); 
+                    // 멜로디 재생
+                    playNote(NOTES[note] || 440, 'triangle', rhyme.duration * 0.8, 0.3);
 
                     const a = animals[melodyNoteIndex % animals.length];
                     a.classList.add('bounce');
