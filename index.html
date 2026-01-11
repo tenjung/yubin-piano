@@ -307,9 +307,33 @@
 
         .key-box.active {
             transform: translateY(4px);
-            box-shadow: 0 0 0 #ccc;
+            box-shadow: 0 0 20px #FFD93D, 0 0 40px #FFD93D;
             background: #FFD93D;
             color: white;
+            z-index: 10;
+        }
+
+        /* 별빛 효과 스타일 */
+        .star-sparkle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1500;
+            font-size: 1.5rem;
+            color: #FFD93D;
+            text-shadow: 0 0 10px white;
+            animation: starBurst 0.8s ease-out forwards;
+        }
+
+        @keyframes starBurst {
+            0% {
+                transform: translate(-50%, -50%) scale(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.5) rotate(var(--tr));
+                opacity: 0;
+            }
         }
 
         /* Key categories */
@@ -466,7 +490,7 @@
             position: fixed;
             width: 300px;
             height: 300px;
-            z-index: 100;
+            z-index: 2000;
             pointer-events: none;
             transition: all 0.8s ease-out;
             transform: translate(-50%, -50%) scale(0.3);
@@ -543,6 +567,98 @@
                 opacity: 0;
             }
         }
+
+        /* 뮤직 배너 스타일 */
+        #music-banner {
+            position: fixed;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            width: 550px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 40px;
+            padding: 25px;
+            box-shadow:
+                0 25px 50px rgba(0, 0, 0, 0.3),
+                inset 0 0 30px rgba(255, 255, 255, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            display: none;
+            z-index: 1000;
+            text-align: center;
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+        }
+
+        #music-banner.active {
+            display: block;
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+            animation: bannerFloating 3s ease-in-out infinite;
+        }
+
+        @keyframes bannerFloating {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) rotate(-1deg) translateY(0);
+            }
+
+            50% {
+                transform: translate(-50%, -52%) rotate(1deg) translateY(-10px);
+            }
+        }
+
+        #banner-img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border: 5px solid rgba(255, 255, 255, 0.8);
+        }
+
+        #banner-title {
+            font-size: 3rem;
+            color: #fff;
+            text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.4);
+            margin: 0;
+            font-family: 'Ownglyph_Parkyubert-Rg', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        /* 종료 안내 스타일 */
+        #exit-hint {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 40px;
+            font-size: 1.3rem;
+            z-index: 3000;
+            pointer-events: none;
+            display: none;
+            backdrop-filter: blur(8px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            font-family: 'Gaegu', cursive;
+        }
+
+        #exit-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 6px;
+            background: #FFD93D;
+            width: 0%;
+            border-radius: 0 0 40px 40px;
+            transition: width 0.1s linear;
+        }
     </style>
 </head>
 
@@ -565,45 +681,56 @@
             <h3>🎵 동요 목록</h3>
             <div class="song-item" data-key="1">
                 <span class="song-number">1</span>
-                <span>아기상어</span>
+                <span>곰 세 마리</span>
             </div>
             <div class="song-item" data-key="2">
                 <span class="song-number">2</span>
-                <span>곰 세 마리</span>
+                <span>당근 쏭</span>
             </div>
             <div class="song-item" data-key="3">
                 <span class="song-number">3</span>
-                <span>반짝반짝 작은별</span>
+                <span>멋쟁이 토마토</span>
             </div>
             <div class="song-item" data-key="4">
                 <span class="song-number">4</span>
-                <span>나비야</span>
+                <span>숫자 쏭</span>
             </div>
             <div class="song-item" data-key="5">
                 <span class="song-number">5</span>
-                <span>학교종</span>
+                <span>우유 송</span>
             </div>
             <div class="song-item" data-key="6">
                 <span class="song-number">6</span>
-                <span>퐁당퐁당</span>
+                <span>텔레비젼</span>
             </div>
             <div class="song-item" data-key="7">
                 <span class="song-number">7</span>
-                <span>산토끼</span>
+                <span>개미 한 마리</span>
             </div>
             <div class="song-item" data-key="8">
                 <span class="song-number">8</span>
-                <span>코끼리</span>
+                <span>실수해도 괜찮아</span>
             </div>
             <div class="song-item" data-key="9">
                 <span class="song-number">9</span>
-                <span>올챙이와 개구리</span>
+                <span>겨울바람 (손이 꽁꽁꽁)</span>
             </div>
             <div class="song-item" data-key="0">
                 <span class="song-number">0</span>
-                <span>동물원에 가면</span>
+                <span>아야 아야 아파</span>
             </div>
         </div>
+
+        <div id="music-banner">
+            <img id="banner-img" src="" alt="동화 이미지">
+            <div id="banner-title">동요 제목</div>
+        </div>
+
+        <div id="exit-hint">
+            종료하려면 <span style="color:#FFD93D; font-weight:bold;">ESC</span> 키를 5초간 꾹 누르세요
+            <div id="exit-progress"></div>
+        </div>
+
 
         <div id="start-screen">
             <h1>🐘 TinyTunes 🦒</h1>
@@ -653,6 +780,11 @@
         const melodyIndicator = document.getElementById('melody-indicator');
         const melodyName = document.getElementById('melody-name');
         const screenPulse = document.getElementById('screen-pulse');
+        const musicBanner = document.getElementById('music-banner');
+        const bannerImg = document.getElementById('banner-img');
+        const bannerTitle = document.getElementById('banner-title');
+        const exitHint = document.getElementById('exit-hint');
+        const exitProgress = document.getElementById('exit-progress');
         const animals = document.querySelectorAll('.animal');
         const bgSlides = document.querySelectorAll('.bg-slide');
         const songItems = document.querySelectorAll('.song-item');
@@ -716,6 +848,31 @@
             }, 1000);
         }
 
+        // 자판 별빛 효과 함수
+        function createStarEffect(node) {
+            const rect = node.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            for (let i = 0; i < 8; i++) {
+                const star = document.createElement('div');
+                star.className = 'star-sparkle';
+                star.textContent = ['⭐', '✨', '🌟', '🔅'][Math.floor(Math.random() * 4)];
+
+                star.style.left = centerX + 'px';
+                star.style.top = centerY + 'px';
+
+                const angle = Math.random() * Math.PI * 2;
+                const dist = Math.random() * 150 + 50;
+                star.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+                star.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+                star.style.setProperty('--tr', (Math.random() * 360) + 'deg');
+
+                document.body.appendChild(star);
+                setTimeout(() => star.remove(), 800);
+            }
+        }
+
         // 세련된 도형 파티클 생성 함수
         function createShapeParticle(x, y) {
             const shape = document.createElement('div');
@@ -755,7 +912,7 @@
             item.addEventListener('click', () => {
                 if (!isStarted) return;
                 const key = item.dataset.key;
-                playMelody(key);
+                playSong(key);
             });
         });
 
@@ -873,118 +1030,140 @@
             'C5': 523.25, 'C#5': 554.37, 'D5': 587.33, 'D#5': 622.25, 'E5': 659.25, 'F5': 698.46, 'F#5': 739.99, 'G5': 783.99, 'G#5': 830.61, 'A5': 880.00, 'A#5': 932.33, 'B5': 987.77
         };
 
-        const rhymes = {
+        // MP3 파일 경로 및 곡 정보
+        const songs = {
             '1': {
-                name: "아기상어",
-                // 아기 상어 뚜루루뚜루
-                notes: ["C5", "C5", "C5", "C5", "C5", "D5", "E5", "-", "E5", "E5", "E5", "E5", "E5", "F5", "G5", "-"],
-                duration: 0.3
+                name: "곰 세 마리",
+                file: "assets/music/곰세마리 (누리과정3세)_동요.mp3",
+                image: "assets/banners/bears.png"
             },
             '2': {
-                name: "곰 세 마리",
-                // 곰 세 마리가 한 집에 있어
-                notes: ["C4", "C4", "C4", "D4", "E4", "E4", "D4", "-", "E4", "E4", "F4", "G4", "G4", "-", "-", "-"],
-                duration: 0.4
+                name: "당근 쏭",
+                file: "assets/music/동요 - 당근 쏭.mp3",
+                image: "assets/banners/carrot.png"
             },
             '3': {
-                name: "반짝반짝 작은별",
-                // 반짝 반짝 작은 별
-                notes: ["C4", "C4", "G4", "G4", "A4", "A4", "G4", "-", "F4", "F4", "E4", "E4", "D4", "D4", "C4", "-"],
-                duration: 0.5
+                name: "멋쟁이 토마토",
+                file: "assets/music/동요 - 멋쟁이 토마토.mp3",
+                image: "assets/banners/tomato.png"
             },
             '4': {
-                name: "나비야",
-                // 나비야 나비야 이리 날아오너라
-                notes: ["G4", "E4", "E4", "-", "G4", "E4", "E4", "-", "E4", "G4", "A4", "G4", "E4", "D4", "-", "-"],
-                duration: 0.45
+                name: "숫자 쏭",
+                file: "assets/music/동요 - 숫자 쏭.mp3",
+                image: "assets/banners/numbers.png"
             },
             '5': {
-                name: "학교종",
-                // 학교종이 땡땡땡
-                notes: ["G4", "G4", "A4", "A4", "G4", "G4", "E4", "-", "G4", "E4", "E4", "D4", "D4", "-", "-", "-"],
-                duration: 0.4
+                name: "우유 송",
+                file: "assets/music/동요 - 우유 송.mp3",
+                image: "assets/banners/milk.png"
             },
             '6': {
-                name: "퐁당퐁당",
-                // 퐁당 퐁당 돌을 던지자
-                notes: ["E4", "G4", "G4", "-", "A4", "G4", "E4", "D4", "C4", "D4", "E4", "-", "E4", "D4", "C4", "-"],
-                duration: 0.4
+                name: "텔레비젼",
+                file: "assets/music/동요 - 텔레비젼.mp3",
+                image: "assets/banners/tv.png"
             },
             '7': {
-                name: "산토끼",
-                // 산토끼 토끼야 어디를 가느냐
-                notes: ["G4", "E4", "E4", "G4", "E4", "C4", "-", "-", "D4", "E4", "D4", "C4", "D4", "E4", "-", "-"],
-                duration: 0.4
+                name: "개미 한 마리",
+                file: "assets/music/베베핀 - 개미 한 마리.mp3",
+                image: "assets/banners/ants.png"
             },
             '8': {
-                name: "코끼리",
-                // 코끼리 코는 왜 길까
-                notes: ["C4", "E4", "G4", "G4", "-", "E4", "G4", "C5", "-", "G4", "E4", "G4", "E4", "C4", "-", "-"],
-                duration: 0.4
+                name: "실수해도 괜찮아",
+                file: "assets/music/베베핀 - 실수해도 괜찮아.mp3",
+                image: "assets/banners/okay.png"
             },
             '9': {
-                name: "올챙이와 개구리",
-                // 올챙이와 개구리는
-                notes: ["C4", "D4", "E4", "C4", "-", "E4", "G4", "G4", "-", "G4", "A4", "G4", "E4", "D4", "C4", "-"],
-                duration: 0.4
+                name: "겨울바람 (손이 꽁꽁꽁)",
+                file: "assets/music/19f6b4fe_동요_-_100_-_겨울바람_(손이_꽁꽁꽁)-201952.mp3",
+                image: "assets/banners/winter.png"
             },
             '0': {
-                name: "동물원에 가면",
-                // 동물원에 가면 사자도 있고
-                notes: ["C4", "E4", "G4", "C5", "-", "C5", "G4", "E4", "-", "D4", "F4", "A4", "A4", "-", "G4", "-"],
-                duration: 0.4
+                name: "아야 아야 아파",
+                file: "assets/music/베베핀 - 아야 아야 아파 3.mp3",
+                image: "assets/banners/ouch.png"
             }
         };
 
-        let currentMelodyTimeout = null;
-        let melodyNoteIndex = 0;
-        let playingRhymeId = null;
-
-        function stopMelody() {
-            if (currentMelodyTimeout) {
-                clearTimeout(currentMelodyTimeout);
-                currentMelodyTimeout = null;
+        // 스페이스바용 랜덤 곡들
+        const randomSongs = [
+            {
+                name: "크리스마스 파티",
+                file: "assets/music/베베핀 - 크리스마스 파티.mp3",
+                image: "assets/banners/xmas_party.png"
+            },
+            {
+                name: "크리스마스에도 거짓말은 안 돼!",
+                file: "assets/music/베베핀 - 크리스마스에도 거짓말은 안 돼!.mp3",
+                image: "assets/banners/xmas_lie.png"
             }
+        ];
 
-            playingRhymeId = null;
+        let currentAudio = null;
+        let playingSongId = null;
+
+        function stopSong() {
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+                currentAudio = null;
+            }
+            playingSongId = null;
             melodyIndicator.style.display = 'none';
+            musicBanner.classList.remove('active');
             animals.forEach(a => a.classList.remove('singing'));
-            // 곡 리스트 하이라이트 제거
             songItems.forEach(item => item.classList.remove('playing'));
         }
 
-        function playMelody(id) {
-            stopMelody();
-            const rhyme = rhymes[id];
-            if (!rhyme) return;
+        function playSong(id) {
+            stopSong();
+            const song = songs[id];
+            if (!song) return;
 
-            playingRhymeId = id;
-            melodyNoteIndex = 0;
-            melodyName.textContent = rhyme.name;
+            playingSongId = id;
+            melodyName.textContent = song.name;
             melodyIndicator.style.display = 'block';
+
+            // 배너 업데이트
+            bannerTitle.textContent = song.name;
+            bannerImg.src = song.image;
+            musicBanner.classList.add('active');
+
             animals.forEach(a => a.classList.add('singing'));
-            // 곡 리스트 하이라이트
             updateSongListHighlight(id);
 
+            currentAudio = new Audio(song.file);
+            currentAudio.play().catch(err => {
+                console.error('재생 오류:', err);
+            });
 
+            currentAudio.addEventListener('ended', () => {
+                stopSong();
+            });
+        }
 
-            function playNext() {
-                if (playingRhymeId !== id) return;
-                const note = rhyme.notes[melodyNoteIndex];
+        function playRandomSong() {
+            stopSong();
+            const randomIndex = Math.floor(Math.random() * randomSongs.length);
+            const song = randomSongs[randomIndex];
 
-                if (note !== "-") {
-                    // 멜로디 재생
-                    playNote(NOTES[note] || 440, 'triangle', rhyme.duration * 0.8, 0.3);
+            melodyName.textContent = song.name;
+            melodyIndicator.style.display = 'block';
 
-                    const a = animals[melodyNoteIndex % animals.length];
-                    a.classList.add('bounce');
-                    setTimeout(() => a.classList.remove('bounce'), 300);
-                }
+            // 배너 업데이트
+            bannerTitle.textContent = song.name;
+            bannerImg.src = song.image;
+            musicBanner.classList.add('active');
 
-                melodyNoteIndex = (melodyNoteIndex + 1) % rhyme.notes.length;
-                currentMelodyTimeout = setTimeout(playNext, rhyme.duration * 1000);
-            }
-            playNext();
+            animals.forEach(a => a.classList.add('singing'));
+
+            currentAudio = new Audio(song.file);
+            currentAudio.play().catch(err => {
+                console.error('재생 오류:', err);
+            });
+
+            currentAudio.addEventListener('ended', () => {
+                stopSong();
+            });
         }
 
         function playNote(freq, type = 'sine', duration = 0.5, volume = 0.5) {
@@ -1242,12 +1421,16 @@
             createParticleAt(a.getBoundingClientRect());
         }
 
+        let escStartTime = 0;
+
         startButton.addEventListener('click', (e) => {
             e.stopPropagation();
             isStarted = true;
             isExiting = false;
             startScreen.style.opacity = '0';
             setTimeout(() => startScreen.style.display = 'none', 500);
+
+            exitHint.style.display = 'block';
 
             audioCtx = new (window.AudioContext || window.webkitAudioContext)();
             enterFullscreen();
@@ -1256,21 +1439,6 @@
         window.addEventListener('keydown', (e) => {
             if (!isStarted) return;
             if (e.repeat) return;
-
-            // Exit Logic (오직 이것만 허용)
-            if (e.ctrlKey && e.altKey && e.code === 'End') {
-                isExiting = true;
-                stopMelody();
-
-                if (navigator.keyboard && navigator.keyboard.unlock) {
-                    navigator.keyboard.unlock();
-                }
-
-                if (document.exitFullscreen) document.exitFullscreen();
-                else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-                window.location.reload();
-                return;
-            }
 
             // 모든 시스템 단축키 조합 차단
             if (e.metaKey ||  // Windows 키 조합 (Win+S, Win+Shift+S 등)
@@ -1291,17 +1459,26 @@
             e.preventDefault();
             e.stopPropagation();
 
+            showRandomCharacter();
+
             let key = e.key.toUpperCase();
             let code = e.code.toUpperCase();
 
             const node = keyNodes[code] || keyNodes[key];
             if (node) {
                 node.classList.add('active');
+                createStarEffect(node);
                 setTimeout(() => node.classList.remove('active'), 150);
             }
 
             if ("1234567890".includes(e.key)) {
-                playMelody(e.key);
+                playSong(e.key);
+                return;
+            }
+
+            // 스페이스바: 랜덤 곡 재생
+            if (e.code === 'SPACE' || e.key === ' ') {
+                playRandomSong();
                 return;
             }
 
@@ -1332,7 +1509,7 @@
                 const freq = cuteNotes[key] || 1318.51;
                 playCuteSound(freq);
             }
-            // 4층: Space, Enter - 드럼/웅장한 사운드
+            // 4층: Enter - 드럼/웅장한 사운드
             else if (code === 'SPACE') {
                 playDrum('crash');
                 screenPulse.style.animation = 'none';
@@ -1348,8 +1525,22 @@
                 playEpicSound();
                 createParticle();
             } else if (code === 'ESCAPE') {
-                stopMelody();
-                playNote(1200, 'square', 0.3, 0.3);
+                if (!escStartTime) {
+                    escStartTime = Date.now();
+                    const updateProgress = () => {
+                        if (!escStartTime) return;
+                        const elapsed = Date.now() - escStartTime;
+                        const percent = Math.min((elapsed / 5000) * 100, 100);
+                        exitProgress.style.width = percent + '%';
+                        if (elapsed < 5000) {
+                            requestAnimationFrame(updateProgress);
+                        } else {
+                            exitApp();
+                        }
+                    };
+                    requestAnimationFrame(updateProgress);
+                }
+                return;
             } else if (code.startsWith('F')) {
                 const fNum = parseInt(code.substring(1));
                 playNote(800 + fNum * 80, 'sine', 0.4, 0.3);
@@ -1376,6 +1567,11 @@
         // keyup 이벤트도 차단 (시스템 키 조합 완전 차단)
         window.addEventListener('keyup', (e) => {
             if (!isStarted) return;
+
+            if (e.code === 'Escape') {
+                escStartTime = 0;
+                exitProgress.style.width = '0%';
+            }
 
             // 모든 시스템 단축키 조합 차단
             if (e.metaKey ||
@@ -1425,6 +1621,26 @@
             p.style.setProperty('--tr', (Math.random() * 45) + 'deg');
             document.body.appendChild(p);
             setTimeout(() => p.remove(), 1500);
+        }
+        function exitApp() {
+            if (isExiting) return;
+            isExiting = true;
+            escStartTime = 0;
+
+            if (document.exitFullscreen) {
+                document.exitFullscreen().catch(() => { });
+            } else if (document.webkitExitFullscreen) {
+                document.webkitExitFullscreen();
+            }
+
+            setTimeout(() => {
+                isStarted = false;
+                startScreen.style.display = 'flex';
+                setTimeout(() => startScreen.style.opacity = '1', 10);
+                exitHint.style.display = 'none';
+                exitProgress.style.width = '0%';
+                stopSong();
+            }, 100);
         }
     </script>
 
